@@ -1,0 +1,29 @@
+[manager]
+show_hidden = true
+linemode = "none"
+
+[status]
+right_format = []
+
+[opener]
+edit = [ { run = 'hx "$@"', block = true, desc = "Helix" } ]
+
+gwenview = [ { run = 'gwenview "$@"', orphan = true, desc = "Gwenview" } ]
+
+kitty-icat = [ { run = 'kitty +kitten icat "$@" && read -n 1', block = true, desc = "Kitty icat" } ]
+
+[preview]
+image_preview_delay = 15
+max_width = 1500
+max_height = 1500
+
+[open]
+prepend_rules = [
+  { url = "*.png", use = "gwenview" },
+  { url = "*.jpg", use = "gwenview" },
+  { url = "*.jpeg", use = "gwenview" },
+  { url = "*.webp", use = "gwenview" },
+  { mime = "image/*", use = "gwenview" }
+]
+
+append_rules = [ { url = "*", use = "edit" } ]
