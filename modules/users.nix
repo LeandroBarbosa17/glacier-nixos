@@ -25,13 +25,42 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      ll = "ls -l";
       shx = "sudo -E hx";
-      update = "sudo nixos-rebuild switch";
+      env-c   = "cd ~/Documentos/estudos-c && nix-shell";
+      env-py  = "cd ~/Documentos/estudos-python && nix-shell";
+      env-lua = "cd ~/Documentos/estudos-lua && nix-shell";
+      env-go = "cd ~/Documentos/estudos-go && nix-shell";
+
+      # Gammastep filters (Calibrados por identidade visual)
+      nord            = "gammastep -m wayland -O 6500 -g 0.78:0.88:1 -b 0.93 &!";
+      dracula         = "gammastep -m wayland -O 6500 -g 0.88:0.8:1 -b 0.92 &!";
+      tokyonight      = "gammastep -m wayland -O 6500 -g 0.82:0.82:1 -b 0.94 &!";
+      everforest      = "gammastep -m wayland -O 6500 -g 0.92:1:0.84 -b 0.93 &!";
+
+      # Gruvbox: Retro, rústico e confortavelmente amarelado/laranja (Ajustado para ficar mais aconchegante)
+      gruvbox         = "gammastep -m wayland -O 6500 -g 1:0.85:0.60 -b 0.90 &!";
+
+      # Kanagawa Dragon: Variação fria e de baixo contraste (Mais escura, cinza-esverdeada)
+      kanagawa-dragon = "gammastep -m wayland -O 6500 -g 0.85:0.95:0.90 -b 0.88 &!";
+
+      # Catppuccin Mocha: Neutro, profundo e escuro (Cores equilibradas e dessaturadas, brilho menor)
+      catppuccin-mocha = "gammastep -m wayland -O 6500 -g 1:0.88:0.95 -b 0.92 &!";
+
+      # Rose Pine Moon: O "Soho Vibes" autêntico, puxando para o lavanda/íris (Mais azul/rosa controlado)
+      rosepine-moon   = "gammastep -m wayland -O 6500 -g 1:0.76:0.91 -b 0.91 &!";
+
+      # Cyberpunk: O clássico Neon Cortante (Azul ciano e rosa chocando)
+      cyberpunk       = "gammastep -m wayland -O 6500 -g 0.70:0.95:1 -b 0.95 &!";
+
+      # Oxocarbon: Inspirado no IBM Carbon, focado em cinzas industriais e azuis vibrantes
+      oxocarbon       = "gammastep -m wayland -O 6500 -g 0.80:0.88:1 -b 0.92 &!";
+      
+
     };
 
     interactiveShellInit = ''
       zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+      fastfetch
     '';
 
     histSize = 10000;

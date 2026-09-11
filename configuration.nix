@@ -20,6 +20,7 @@
       ./modules/niri.nix
       ./modules/noctalia.nix
       ./modules/spicetify.nix
+      ./modules/dotfiles.nix
     ];
 
   

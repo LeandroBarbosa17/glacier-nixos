@@ -1,15 +1,29 @@
 palette = "noctalia"
 
 
-format = """$username$hostname$directory$character"""
+format = """$username$hostname$directory$nix_shell$character"""
 
 [username]
 show_always = true
+style_user = "blue bold"
 format = "[$user]($style)@"
 
 [hostname]
 ssh_only = false
+style = "magenta bold"
 format = "[$hostname]($style) "
+
+[directory]
+style = "yellow bold"
+format = "[$path]($style) "
+truncation_length = 3
+
+[nix_shell]
+disabled = false
+impure_msg = '[ nix](bold blue)'
+pure_msg = '[ nix (pure)](bold magenta)'
+unknown_msg = '[ nix](bold yellow)'
+format = ' via $state '
 
 # >>> NOCTALIA STARSHIP PALETTE >>>
 # Noctalia Starship Palette
@@ -17,40 +31,40 @@ format = "[$hostname]($style) "
 
 [palettes.noctalia]
 # Standard colors
-blue      = "#e2c28c"
-red       = "#ffb4ab"
-green     = "#ffb3ae"
-yellow    = "#e7bdb9"
-cyan      = "#e7bdb9"
-magenta   = "#ffb3ae"
-white     = "#f1dedd"
-black     = "#534342"
+blue      = "#b85a30"
+red       = "#c25d4e"
+green     = "#8b9a5a"
+yellow    = "#d8a657"
+cyan      = "#c4856a"
+magenta   = "#cc8977"
+white     = "#b8aca2"
+black     = "#1d1816"
 
 # Extended palette (Catppuccin-compatible names)
-rosewater = "#e7bdb9"
-flamingo  = "#ffb4ab"
-pink      = "#ffb3ae"
-mauve     = "#ffb3ae"
-maroon    = "#ffb4ab"
-peach     = "#e7bdb9"
-teal      = "#e7bdb9"
-sky       = "#e7bdb9"
-sapphire  = "#e2c28c"
-lavender  = "#ffb3ae"
+rosewater = "#dbb98f"
+flamingo  = "#d47761"
+pink      = "#cc8977"
+mauve     = "#cc8977"
+maroon    = "#d47761"
+peach     = "#dbb98f"
+teal      = "#c4856a"
+sky       = "#c4856a"
+sapphire  = "#c86d45"
+lavender  = "#cc8977"
 
 # Text shades
-text      = "#f1dedd"
-subtext1  = "#f1dedd"
-subtext0  = "#a08c8b"
+text      = "#e6dbd3"
+subtext1  = "#b8aca2"
+subtext0  = "#463b38"
 
 # Surface shades
-overlay2  = "#a08c8b"
-overlay1  = "#a08c8b"
-overlay0  = "#534342"
-surface2  = "#534342"
-surface1  = "#534342"
-surface0  = "#1a1111"
-base      = "#1a1111"
-mantle    = "#1a1111"
-crust     = "#1a1111"
+overlay2  = "#463b38"
+overlay1  = "#463b38"
+overlay0  = "#1d1816"
+surface2  = "#1d1816"
+surface1  = "#1d1816"
+surface0  = "#231d1b"
+base      = "#231d1b"
+mantle    = "#231d1b"
+crust     = "#231d1b"
 # <<< NOCTALIA STARSHIP PALETTE <<<

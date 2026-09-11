@@ -118,12 +118,12 @@ output "HDMI-A-2" {
 // Cursor
 cursor {
     xcursor-theme "Breeze_Light"
-    xcursor-size 24
+    xcursor-size 32
 }
 
 environment {
     XCURSOR_THEME "Breeze_Light"
-    XCURSOR_SIZE "24"
+    XCURSOR_SIZE "32"
 }
 
 
@@ -290,7 +290,10 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "waybar"
+// spawn-at-startup "waybar"
+
+// Start gammastep filter to screen
+spawn-at-startup "gammastep" "-m" "wayland" "-O" "6500" "-g" "1:0.85:0.60" "-b" "0.90"
 
 // Line for swayidle
 spawn-at-startup "swayidle" "-w" \
@@ -392,8 +395,8 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Toggle Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: noctalia-lock" { spawn "noctalia" "msg" "session" "lock"; }
-    Mod+B hotkey-overlay-title="Browser" { spawn "zen"; }
-    Mod+E hotkey-overlay-title="File Manager" { spawn "dolphin"; }
+    Mod+B hotkey-overlay-title="Browser" { spawn "brave"; }
+    Mod+E hotkey-overlay-title="File Manager" { spawn "thunar"; }
     Mod+Y hotkey-overlay-title="TUI File Manager" { spawn "kitty" "-e" "yazi"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -660,5 +663,7 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+
 
 include "noctalia.kdl"

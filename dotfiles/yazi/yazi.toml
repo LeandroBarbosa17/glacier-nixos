@@ -8,7 +8,9 @@ right_format = []
 [opener]
 edit = [ { run = 'hx "$@"', block = true, desc = "Helix" } ]
 
-gwenview = [ { run = 'gwenview "$@"', orphan = true, desc = "Gwenview" } ]
+brave = [{ run = 'brave "$@"', desc = "Abrir no Brave Browser", orphan = true }]
+
+imv = [ { run = 'imv -n "$(basename "$1")" "$(dirname "$1")"', orphan = true, desc = "imv" } ]
 
 kitty-icat = [ { run = 'kitty +kitten icat "$@" && read -n 1', block = true, desc = "Kitty icat" } ]
 
@@ -19,11 +21,12 @@ max_height = 1500
 
 [open]
 prepend_rules = [
-  { url = "*.png", use = "gwenview" },
-  { url = "*.jpg", use = "gwenview" },
-  { url = "*.jpeg", use = "gwenview" },
-  { url = "*.webp", use = "gwenview" },
-  { mime = "image/*", use = "gwenview" }
+  { url = "*.png", use = "imv" },
+  { url = "*.jpg", use = "imv" },
+  { url = "*.jpeg", use = "imv" },
+  { url = "*.webp", use = "imv" },
+  { mime = "image/*", use = "imv" },
+  { url = "*.pdf", use = "brave" }
 ]
 
 append_rules = [ { url = "*", use = "edit" } ]
