@@ -4,7 +4,6 @@
   # --- Módulos do Sistema ---
   programs.firefox.enable = true;
   programs.git.enable = true;      
-  programs.thunar.enable = true;   
   programs.htop.enable = true;     
 
   # Ajuste crucial para o swaylock funcionar sem o Home Manager
@@ -32,6 +31,7 @@
     tree
     imv
     gammastep
+    bibata-cursors
 
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

@@ -1,12 +1,30 @@
+{ pkgs, ... }:
+
 {
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader = {
+    grub = {
+      enable = true;
+      device = "nodev";
+      efiSupport = true;
 
-  boot.plymouth = {
-    enable = true;
-    theme = "breeze"; # O tema "breeze" adapta-se bem à logo do NixOS
+      theme = pkgs.stdenv.mkDerivation {
+        pname = "illyasviel-grub-theme";
+        version = "1.0";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "13atm01";
+          repo = "GRUB-Theme";
+          rev = "master";
+          hash = "sha256-sspPm9QLInbKWTkkPP7p6KATugzcjm3MSuTBpEpRaQM=";
+        };
+
+        installPhase = ''
+          mkdir -p $out
+          cp -r "Illyasviel von Einzbern (Maid Version)/Illya-Maid-Version/"* $out/
+        '';
+      };
+    };
+
+    efi.canTouchEfiVariables = true;
   };
-
-  # Opcional: Garante que mensagens do kernel não "vazem" por cima da animação
-  boot.kernelParams = [ "quiet" "splash" "boot.shell_on_fail" "loglevel=3" "rd.systemd.show_status=false" "rd.udev.log_level=3" "udev.log_priority=3" ];
 }

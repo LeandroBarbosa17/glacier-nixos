@@ -18,8 +18,8 @@
       ];
 
       # 1. Escolhemos o tema embutido normalmente
-      theme = spicePkgs.themes.burntSienna;
-      colorScheme = "Base";
+      theme = spicePkgs.themes.catppuccin;
+      colorScheme = "mocha";
       
     };
 }
