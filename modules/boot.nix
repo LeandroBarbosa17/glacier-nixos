@@ -6,6 +6,7 @@
       enable = true;
       device = "nodev";
       efiSupport = true;
+      useOSProber = true;
 
       theme = pkgs.stdenv.mkDerivation {
         pname = "illyasviel-grub-theme";
@@ -15,12 +16,12 @@
           owner = "13atm01";
           repo = "GRUB-Theme";
           rev = "master";
-          hash = "sha256-sspPm9QLInbKWTkkPP7p6KATugzcjm3MSuTBpEpRaQM=";
+          hash = "sha256-Zy6nsO1mt8l1N68zHmSiUtwhOGccSX0JDCkyng807JY=";
         };
 
         installPhase = ''
           mkdir -p $out
-          cp -r "Illyasviel von Einzbern (Maid Version)/Illya-Maid-Version/"* $out/
+          find . -type d -name "Illya-Maid-Version" -exec cp -r {}/. $out/ \;
         '';
       };
     };

@@ -17,9 +17,10 @@
         keyboardShortcut
       ];
 
-      # 1. Escolhemos o tema embutido normalmente
-      theme = spicePkgs.themes.catppuccin;
-      colorScheme = "mocha";
-      
+      theme = spicePkgs.themes.dreary;
+      colorScheme = "Mono";
+
     };
+
 }
+

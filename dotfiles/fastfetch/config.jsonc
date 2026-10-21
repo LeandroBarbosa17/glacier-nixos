@@ -1,15 +1,21 @@
 {
     "$schema": "https://github.com",
+
     "logo": {
-        "type": "auto", 
-        "source": "/home/leandro/Imagens/nixlogo.png", 
-        "width": 15,
+        "type": "file",
+        "source": "~/.config/fastfetch/nixlogo.txt",
+        "color": {
+            "1": "cyan",      // Corresponderá ao $1 (metade do logo)
+            "2": "light_blue" // Corresponderá ao $2 (outra metade do logo)
+        },
+        "width": 7,
         "height": 7,
         "padding": {
             "top": 9,
             "left": 1
         }
     },
+    
     
     "modules": [
         "break",

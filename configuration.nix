@@ -12,7 +12,6 @@
       ./modules/boot.nix
       ./modules/networking.nix
       ./modules/locale.nix
-      ./modules/desktop.nix
       ./modules/audio.nix
       ./modules/users.nix
       ./modules/packages.nix
@@ -21,6 +20,8 @@
       ./modules/noctalia.nix
       ./modules/spicetify.nix
       ./modules/dotfiles.nix
+      ./modules/firefox.nix
+      ./modules/chromium.nix
     ];
 
   

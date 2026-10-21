@@ -2,7 +2,6 @@
 
 {
   # --- Módulos do Sistema ---
-  programs.firefox.enable = true;
   programs.git.enable = true;      
   programs.htop.enable = true;     
 
@@ -17,7 +16,6 @@
     pcsx2
     btop
     fastfetch
-    brave
     helix
     alacritty
     fuzzel

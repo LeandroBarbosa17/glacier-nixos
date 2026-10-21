@@ -1,6 +1,11 @@
-theme = "catppuccin_mocha_transparent"
+theme = "noctalia"
 
 [editor.cursor-shape]
 normal = "block"
 insert = "bar"
 select = "underline"
+
+[keys.normal]
+"X" = ":theme nord-night-transparent"   # Aperta Shift + X para o modo escuro
+"C" = ":theme nord_light_transparent"  # Aperta Shift + C para o modo claro
+
