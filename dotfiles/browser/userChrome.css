@@ -1,0 +1,64 @@
+/* ========================================================
+   ROUNDED PILL TABS - FIREFOX (ESTRUTURA PURA PARA PYWALFOX)
+   As cores agora são gerenciadas dinamicamente pelo seu tema.
+   ======================================================== */
+
+/* Espaçamento lateral entre as abas */
+.tabbrowser-tab {
+  padding-inline: 3px !important;
+}
+
+/* Formato e espaçamento das abas em formato de pílula */
+.tabbrowser-tab .tab-background {
+  border-radius: 999px !important;
+  margin-block: 5px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+}
+
+/* --------------------------------------------------------
+   NOVO: DESTAQUE EM ROXO PASTEL (CATPPUCCIN) PARA ABA ATIVA
+   -------------------------------------------------------- */
+
+/* Define a cor de fundo roxo pastel e remove backgrounds herdados */
+.tabbrowser-tab[selected] .tab-background {
+  background-color: #cba6f7 !important; /* Catppuccin Mauve (Roxo Pastel Vibrante) */
+  background-image: none !important;
+}
+
+/* Garante alto contraste e cor escura para o texto dentro da pílula roxa */
+.tabbrowser-tab[selected] .tab-content {
+  color: #11111b !important; /* Catppuccin Crust (Preto azulado profundo para legibilidade) */
+}
+
+/* Força os ícones e botão de fechar da aba ativa a seguirem a cor escura do texto */
+.tabbrowser-tab[selected] {
+  --lwt-tab-text: #11111b !important;
+}
+/* -------------------------------------------------------- */
+
+/* Garante o formato redondo do botão de fechar */
+.tabbrowser-tab .tab-close-button {
+  border-radius: 50% !important;
+}
+
+/* Fonte personalizada (conforme seu arquivo original) */
+.tabbrowser-tab .tab-label {
+  font-family: "RobotoMono Nerd Font Mono", monospace !important;
+  font-size: 12px !important;
+}
+
+/* Peso da fonte na aba ativa */
+.tabbrowser-tab[selected] .tab-label {
+  font-weight: 600 !important;
+}
+
+/* Mantém o ícone de áudio adaptável ao fundo dinâmico */
+.tabbrowser-tab .tab-audio-button,
+.tabbrowser-tab .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]):not([crashed]) {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+

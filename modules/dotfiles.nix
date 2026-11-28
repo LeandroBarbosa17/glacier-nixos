@@ -19,7 +19,6 @@
       }
 
       create_link "$REPO_DIR/fastfetch" "$USER_HOME/.config/fastfetch"
-      create_link "$REPO_DIR/helix"     "$USER_HOME/.config/helix"
       create_link "$REPO_DIR/kitty"     "$USER_HOME/.config/kitty"
       create_link "$REPO_DIR/niri"      "$USER_HOME/.config/niri"
       create_link "$REPO_DIR/yazi"      "$USER_HOME/.config/yazi"
@@ -27,4 +26,3 @@
     '';
   };
 }
-

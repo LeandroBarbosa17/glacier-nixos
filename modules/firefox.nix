@@ -61,60 +61,65 @@
 
       # Desativar controles de mídia pelas teclas do teclado
       "media.hardwaremediakeys.enabled" = false;
+
+      # --- DESEMPENHO (Fastfox) ---
+      # Prioriza cache na RAM e melhora carregamento
+      "browser.cache.disk.enable" = false;
+      "browser.cache.memory.enable" = true;
+      "browser.cache.memory.capacity" = 524288; # 512 MB na RAM
+      "network.http.http3.enabled" = true;
+      "gfx.webrender.all" = true;
+
+      # --- PRIVACIDADE E SEGURANÇA (Securefox) ---
+      # Modo HTTPS-Only e isolamento rigoroso de cookies
+      "dom.security.https_only_mode" = true;
+      "network.cookie.cookieBehavior" = 5; # Total Cookie Protection
+      "privacy.trackingprotection.enabled" = true;
+      "privacy.trackingprotection.socialtracking.enabled" = true;
+      "media.peerconnection.ice.default_address_only" = true; # Evita vazamento de IP no WebRTC
+
+      # --- LIMPEZA DE INTERFACE (Peskyfox) ---
+      # Bloqueia pedidos irritantes de notificação e limpa a interface
+      "permissions.default.desktop-notification" = 2; # Bloqueia pop-ups de notificação
+      "browser.compactmode.show" = true; # Libera modo compacto na barra
+      "extensions.htmlaboutaddons.recommendations.enabled" = false;
+      "browser.messaging-system.whatsNewPanel.enabled" = false;
     };
 
     policies = {
       # Privacidade / telemetria
       DisableTelemetry = true;
       DisableFirefoxStudies = true;
-      
+
       # Não permitir instalação manual de extensões desconhecidas.
       # As extensões declaradas abaixo continuam sendo instaladas.
       ExtensionSettings = {
-        
+
         # uBlock Origin
         "uBlock0@raymondhill.net" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
           installation_mode = "force_installed";
         };
 
         # Vimium C
         "vimium-c@gdh1995.cn" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/vimium-c/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/vimium-c/latest.xpi";
           installation_mode = "force_installed";
         };
 
         # Stylus
         "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/styl-us/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/styl-us/latest.xpi";
           installation_mode = "force_installed";
         };
 
         # Auto Claim Twitch Channel Points
         "{8e1ef2d7-d78f-47f9-9b69-c2806eb534fc}" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/auto-claim-twitch-chnnl-points/latest.xpi";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/auto-claim-twitch-chnnl-points/latest.xpi";
           installation_mode = "force_installed";
         };
 
-        # Monochromate
-        "{cdf4f419-70fa-491b-abcb-14bc1ad3d36f}" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/monochromate/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
-        # Firefox Color
-        "FirefoxColor@mozilla.com" = {
-          install_url =
-            "https://addons.mozilla.org/firefox/downloads/latest/firefox-color/latest.xpi";
-          installation_mode = "force_installed";
-        };
-        
-     };
+      };
     };
   };
 }

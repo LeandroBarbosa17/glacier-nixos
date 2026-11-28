@@ -6,7 +6,7 @@ linemode = "none"
 right_format = []
 
 [opener]
-edit = [ { run = 'hx "$@"', block = true, desc = "Helix" } ]
+edit = [ { run = 'nvim "$@"', block = true, desc = "Neovim" } ]
 
 brave = [{ run = 'brave "$@"', desc = "Abrir no Brave Browser", orphan = true }]
 

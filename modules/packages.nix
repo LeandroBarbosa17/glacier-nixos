@@ -2,25 +2,21 @@
 
 {
   # --- Módulos do Sistema ---
-  programs.git.enable = true;      
-  programs.htop.enable = true;     
+  programs.git.enable = true;
+  programs.htop.enable = true;
 
   # Ajuste crucial para o swaylock funcionar sem o Home Manager
-  security.pam.services.swaylock = {}; 
+  security.pam.services.swaylock = { };
 
   # --- Pacotes Independentes ---
   environment.systemPackages = with pkgs; [
     wget
     spotify
-    zed-editor
     pcsx2
     btop
     fastfetch
-    helix
     alacritty
-    fuzzel
     swaylock # Voltou para cá
-    mako
     swayidle
     playerctl
     yazi
@@ -30,6 +26,8 @@
     imv
     gammastep
     bibata-cursors
+    mpvpaper
+    mpv
 
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

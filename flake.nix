@@ -18,21 +18,31 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  
-  };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
-    nixosConfigurations.hollow = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-
-      specialArgs = {
-        inherit inputs;
-      };
-
-      modules = [
-        ./configuration.nix
-        
-      ];
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.05";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+
   };
+
+  outputs =
+    { self, nixpkgs, ... }@inputs:
+    {
+      nixosConfigurations.hollow = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+
+        specialArgs = {
+          inherit inputs;
+        };
+
+        modules = [
+          ./configuration.nix
+
+        ];
+      };
+    };
 }

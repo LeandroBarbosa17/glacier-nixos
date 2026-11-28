@@ -400,8 +400,8 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Toggle Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Super+L hotkey-overlay-title="Lock the Screen: noctalia-lock" { spawn "noctalia" "msg" "session" "lock"; }
-    Mod+B hotkey-overlay-title="Browser" { spawn "chromium"; }
-    Mod+E hotkey-overlay-title="File Manager" { spawn "dolphin"; }
+    Mod+B hotkey-overlay-title="Browser" { spawn "brave"; }
+    Mod+E hotkey-overlay-title="File Manager" { spawn "luciole"; }
     Mod+Y hotkey-overlay-title="TUI File Manager" { spawn "kitty" "-e" "yazi"; }
     Mod+P hotkey-overlay-title="Toggle Power Menu" { spawn "noctalia" "msg" "panel-toggle" "session"; }
 
